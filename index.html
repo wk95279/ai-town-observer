@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI 小镇观察者 · Generative Town</title>
+<link rel="stylesheet" href="style.css?v=2" />
+</head>
+<body>
+<div id="app">
+  <!-- 顶栏 -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🏘️</span>
+      <div class="brand-text">
+        <h1>AI 小镇观察者</h1>
+        <small>Generative Agents · 只能看，不能操控</small>
+      </div>
+    </div>
+    <div class="town-switch">
+      <label>小镇</label>
+      <select id="townSelect"></select>
+    </div>
+    <div class="clock">
+      <span id="dayLabel">第 1 天</span>
+      <span id="timeLabel">06:00</span>
+      <span id="phaseLabel">清晨</span>
+    </div>
+    <div class="ctrl">
+      <button id="playBtn" class="primary">▶ 运行</button>
+      <button id="stepBtn">⏭ 单步</button>
+      <select id="speedSel">
+        <option value="1500">慢</option>
+        <option value="800" selected>中</option>
+        <option value="400">快</option>
+        <option value="120">极速</option>
+      </select>
+    </div>
+    <div class="ctrl">
+      <button id="heatBtn">🌡 热力图</button>
+      <button id="dropBtn" class="primary">🎫 投放角色</button>
+      <button id="clearBtn" class="danger">🧹 清空小镇</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- 画布区 -->
+    <section class="stage">
+      <canvas id="townCanvas" width="900" height="640"></canvas>
+      <div class="cam-bar">
+        <span>视角：</span>
+        <button data-cam="god" class="cam active">上帝视角</button>
+        <button data-cam="follow" class="cam">跟拍视角</button>
+        <button data-cam="place" class="cam">场所视角</button>
+        <select id="followSel" class="hidden"><option>选择居民</option></select>
+        <select id="placeSel" class="hidden"></select>
+        <label class="mini"><input type="checkbox" id="bubblesChk" checked />对话/想法气泡</label>
+        <label class="mini"><input type="checkbox" id="namesChk" checked />名字</label>
+      </div>
+      <div id="tooltip" class="tooltip"></div>
+    </section>
+
+    <!-- 右侧面板 -->
+    <aside class="side">
+      <div class="tabs">
+        <button data-tab="agents" class="tab active">居民</button>
+        <button data-tab="detail" class="tab">详情</button>
+        <button data-tab="news" class="tab">镇报</button>
+      </div>
+
+      <div class="tab-body" id="tab-agents">
+        <input id="agentSearch" placeholder="搜索居民/职业..." />
+        <div class="stats" id="townStats"></div>
+        <ul id="agentList" class="agent-list"></ul>
+      </div>
+
+      <div class="tab-body hidden" id="tab-detail">
+        <div id="detailEmpty" class="empty">点击地图上的居民或左侧列表查看详情</div>
+        <div id="detailBox" class="hidden"></div>
+      </div>
+
+      <div class="tab-body hidden" id="tab-news">
+        <div class="stats" id="newsStats"></div>
+        <ul id="newsList" class="news-list"></ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- 事件流 -->
+  <footer class="feed">
+    <div class="feed-head">⚡ 实时事件流</div>
+    <ul id="eventFeed"></ul>
+  </footer>
+</div>
+
+<!-- 投放角色弹窗 -->
+<div id="dropModal" class="modal hidden">
+  <div class="modal-card">
+    <h2>🎫 投放一位新居民</h2>
+    <p class="muted">输入角色描述，系统会解析成居民卡并随机落户到某个小镇。你只能观看，不能操控。</p>
+    <textarea id="dropDesc" rows="5" placeholder="例：一个性格怪异的退休侦探，热爱园艺，秘密调查镇上的牛奶失窃案。"></textarea>
+    <div class="parse-hint" id="parseHint"></div>
+    <div class="modal-actions">
+      <button id="dropCancel">取消</button>
+      <button id="dropConfirm" class="primary">解析并随机落户</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js?v=4"></script>
+</body>
+</html>
